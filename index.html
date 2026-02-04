@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Proposal</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:#ffccdd;
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  animation:float 5s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:0}
+  to{transform:translateY(-50px);opacity:1}
+}
+
+/* Envelope */
+.envelope{
+  width:140px;
+  height:90px;
+  cursor:pointer;
+  perspective:600px;
+  position:relative;
+}
+.envelope-base{
+  width:100%;
+  height:100%;
+  background:#fff;
+  border:2px solid #e63946;
+  border-radius:4px;
+}
+.envelope-flap{
+  position:absolute;
+  top:0;
+  left:0;
+  width:140px;
+  height:45px;
+  background:#e63946;
+  clip-path:polygon(0 0,50% 100%,100% 0);
+  transform-origin:top;
+  transition:.5s;
+}
+.envelope.open .envelope-flap{
+  transform:rotateX(180deg);
+}
+.envelope.disappear{
+  transform:scale(0);
+  opacity:0;
+  transition:.5s;
+}
+
+/* Letter */
+.letter-page{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  gap:15px;
+}
+.letter-page.show{display:flex}
+.letter-img{
+  width:300px;
+  border-radius:10px;
+  border:2px solid #e63946;
+}
+.letter-text{
+  font-size:22px;
+  font-weight:bold;
+  color:#e63946;
+}
+button{
+  padding:12px 25px;
+  font-size:18px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.yes{
+  background:#e63946;
+  color:#fff;
+  border:none;
+   position: relative;
+  left: -40px;
+}
+.no{
+  background:#fff;
+  color:#e63946;
+  border:2px solid #e63946;
+  position:absolute;
+}
+
+/* Final center gif */
+#finalImg{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  opacity:0;
+  max-width:280px;
+  transition:.6s;
+  z-index:1000;
+}
+#finalImg.show{
+  transform:translate(-50%,-50%) scale(1);
+  opacity:1;
+}
+
+/* FINAL PHOTO — CENTER POP */
+#finalPhoto{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  opacity:0;
+  max-width:280px;
+  border-radius:14px;
+  border:2px solid #e63946;
+  box-shadow:0 10px 25px rgba(0,0,0,.3);
+  transition:0.8s ease;
+  z-index:1001;
+}
+#finalPhoto.show{
+  transform:translate(-50%,-50%) scale(1);
+  opacity:1;
+}
+
+/* Banner */
+#banner{
+  position:fixed;
+  top:-120px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#fff0f5;
+  color:#e63946;
+  font-size:26px;
+  font-weight:bold;
+  padding:18px 40px;
+  border-radius:30px;
+  box-shadow:0 8px 25px rgba(230,57,70,.3);
+  transition:1s;
+  z-index:1002;
+}
+#banner.show{top:25px}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  top:-10px;
+  animation:fall 3s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(100vh) rotate(720deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Envelope -->
+<div class="envelope" id="envelope">
+  <div class="envelope-base"></div>
+  <div class="envelope-flap"></div>
+</div>
+
+<!-- Letter -->
+<div class="letter-page" id="letterPage">
+  <img id="letterImg" class="letter-img"
+  src="https://i.pinimg.com/originals/5e/92/67/5e92679e44d17c89883d7b8b9211a182.gif">
+  <div class="letter-text" id="letterText">💌 Will you be my Bubu?</div>
+  <div>
+    <button class="yes" id="yesBtn">Yes ❤️</button>
+    <button class="no" id="noBtn">No ❌</button>
+  </div>
+</div>
+
+<!-- Celebration -->
+<img src="https://i.pinimg.com/originals/91/fe/97/91fe97c788df32f0d3b69ec54140b9ff.jpg" id="finalImg">
+<img src="final.jpeg" id="finalPhoto">
+<div id="banner">🎉 CONGRATULATIONS VINU (you are my bubu now)</div>
+
+<script>
+// Floating hearts
+for(let i=0;i<40;i++){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.innerHTML='❤️';
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=12+Math.random()*20+'px';
+  h.style.animationDuration=3+Math.random()*4+'s';
+  document.body.appendChild(h);
+}
+
+// Envelope
+const envelope=document.getElementById('envelope');
+const letterPage=document.getElementById('letterPage');
+envelope.onclick=()=>{
+  envelope.classList.add('open');
+  setTimeout(()=>{
+    envelope.classList.add('disappear');
+    letterPage.classList.add('show');
+  },700);
+};
+
+const yesBtn=document.getElementById('yesBtn');
+const noBtn=document.getElementById('noBtn');
+const letterImg=document.getElementById('letterImg');
+const letterText=document.getElementById('letterText');
+const finalImg=document.getElementById('finalImg');
+const finalPhoto=document.getElementById('finalPhoto');
+const banner=document.getElementById('banner');
+
+// Confetti
+function confetti(){
+  for(let i=0;i<160;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=['#e63946','#ffd6e0','#ffb703','#ff006e'][Math.floor(Math.random()*4)];
+    c.style.animationDuration=2+Math.random()*2+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+// FINAL YES FLOW
+function finishYes(){
+  yesBtn.style.display='none';
+  noBtn.style.display='none';
+  letterText.innerText='You said YES ❤️';
+
+  finalImg.classList.add('show');
+
+  setTimeout(()=>{
+    finalImg.style.display='none';   // hide last gif
+    finalPhoto.classList.add('show'); // show final.jpg in center
+    banner.classList.add('show');
+    confetti();
+  },1000);
+}
+
+// YES sequence
+const yesSeq=[
+ {i:'https://i.pinimg.com/736x/91/a4/7d/91a47d37d057d9371a89533f24b89f78.jpg',t:'You said YES ❤️'},
+ {i:'https://i.pinimg.com/originals/b6/99/f3/b699f3517b5857558871897f9cf8cac4.gif',t:'Yayyyy 🎉'}
+];
+let yi=0;
+
+yesBtn.onclick=()=>{
+  if(yi<yesSeq.length){
+    letterImg.src=yesSeq[yi].i;
+    letterText.innerText=yesSeq[yi].t;
+    yi++;
+  }else{
+    finishYes();
+  }
+};
+
+// NO → AUTO YES
+const noSeq=[
+ {t:'Are you sure?',i:'https://i.pinimg.com/originals/74/c8/b9/74c8b9ec15202192a09c540d75e14aa6.gif'},
+ {t:'Pakka?',i:'https://i.pinimg.com/originals/27/b4/4d/27b44db19eb553bb8fe0b7a34df95b54.gif'},
+ {t:'Pakka sure?',i:'https://i.pinimg.com/originals/99/03/43/99034388002f05d84ff7d4ba58d73c3a.gif'},
+ {t:'Baana he padega 😏',i:'https://i.pinimg.com/originals/62/55/40/625540a25d3a78c55029b1054ea69872.gif'}
+];
+let ni=0;
+
+noBtn.onclick=()=>{
+  letterImg.src=noSeq[ni].i;
+  letterText.innerText=noSeq[ni].t;
+  noBtn.style.left=Math.random()*80+'vw';
+  noBtn.style.top=Math.random()*80+'vh';
+
+  if(ni===noSeq.length-1){
+    setTimeout(finishYes,1200);
+  }
+  ni++;
+};
+</script>
+
+</body>
+</html>
